@@ -407,3 +407,10 @@ body:has(.hero.onyx) header{border-bottom:0;box-shadow:none}.hero.onyx{border:0;
 .dots span.on{background:var(--ink);transform:scale(1.2)}
 @media(max-width:720px){.slider .gnav{display:none}.cupx .gallery .slider .track img{aspect-ratio:auto;height:38vh}.cupx .gallery .slider .track img.pk{padding:4%}}
 .cupx .gallery .main.pack.slider .track img:not(.pk){object-fit:cover;padding:0}
+
+/* cups manifesto */
+.manifesto{background:#ebe7e1;padding:clamp(48px,9vw,140px) 0}
+.manifesto h2{font-size:clamp(1.9rem,6vw,4.4rem);line-height:1.08;letter-spacing:-.01em;max-width:18ch;margin-bottom:clamp(28px,4vw,48px)}
+.manifesto .man-body{max-width:34em;font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.65}
+.manifesto .man-body p{margin:0 0 1.1em}
+.manifesto .man-body p:last-child{margin:0;font-weight:700}
