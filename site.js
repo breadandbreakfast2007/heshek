@@ -49,6 +49,7 @@
       var k=size+'-'+color,S=[['img/cups/box-'+k+'.webp','כוס Fressko '+p.name+' בצבע '+cn+' עם הגליל שלה',1]];
       if(NOIN.indexOf(k)<0)S.push(k==='camino-oat'?['img/cups/in-camino-oat.jpg','הציפוי הקרמי בתוך הכוס',0]:['img/cups/in-'+k+'.webp','הציפוי הקרמי בתוך הכוס',1]);
       if(NOFL.indexOf(k)<0)S.push(['img/cups/fl-'+k+'.webp',p.name+' בצבע '+cn+' מזווית אחרת',1]);
+      S.push(['img/cups/lid-'+color+'.jpg','המכסה של Fressko מלמעלה',0]);
       for(var l=1;l<=(LIFE[color]||0);l++)S.push(['img/cups/life-'+color+'-'+l+'.jpg','כוס Fressko בצבע '+cn+' בשימוש',0]);
       if(sl)S.push(['img/cups/sleeve-oat.jpg','כוס עם שרוול עור',0]);
       var tr=$('galTrack');tr.innerHTML='';$('galDots').innerHTML='';
