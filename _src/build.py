@@ -199,7 +199,6 @@ page('product.html','אינדונזיה | חשק','דריפ באגז אינדו�
 
 # ---------- cups ----------
 page('cups.html','כוסות | חשק','כוסות Fressko עם ציפוי קרמי: Bino ו־Camino.','''<div class="pagehead sky"><div class="in">
-  <div class="label">כוסות</div>
   <h1>כוסות Fressko</h1>
   <p>כוס תרמית עם ציפוי קרמי בפנים, בשני גדלים.</p>
 </div></div>
