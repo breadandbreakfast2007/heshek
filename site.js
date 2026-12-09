@@ -33,12 +33,27 @@
 (function(){
   var img=document.getElementById('cupImg');if(!img)return;
   var P={bino:{name:'Bino',vol:'230 מ״ל',cup:109,sleeve:60},camino:{name:'Camino',vol:'340 מ״ל',cup:129,sleeve:60}};
-  var size='bino',color='oat';
+  var size='bino',color='oat',lastKey='';
   var $=function(id){return document.getElementById(id);};
+  (function(){var tr=$('galTrack'),g=$('gal');
+    function idx(){return Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);}
+    tr.addEventListener('scroll',function(){var i=idx();[].forEach.call($('galDots').children,function(d,k){d.className=k===i?'on':'';});},{passive:true});
+    function go(d){var n=tr.children.length,i=Math.min(n-1,Math.max(0,idx()+d));tr.scrollTo({left:(getComputedStyle(tr).direction==='rtl'?-1:1)*i*tr.clientWidth,behavior:'smooth'});}
+    g.querySelector('.next').addEventListener('click',function(){go(1)});g.querySelector('.prev').addEventListener('click',function(){go(-1)});})();
   function render(){
     var p=P[size];
-    img.src='img/cups/'+size+'-'+color+'.webp';
-    img.alt='כוס Fressko '+p.name+' בצבע '+$('colorName').textContent;
+    var cn=$('colorName').textContent;
+    var key=size+'|'+color;
+    if(key!==lastKey){lastKey=key;
+      var S=[['img/cups/'+size+'-'+color+'.webp','כוס Fressko '+p.name+' בצבע '+cn,1],
+             ['img/cups/box-'+size+'-'+color+'.webp',p.name+' בצבע '+cn+' עם הגליל שלה',1],
+             ['img/cups/life-breezy.jpg','כוס Fressko בשימוש',0],['img/cups/life-peachy.jpg','כוס Fressko בשימוש',0],['img/cups/life-coal.jpg','כוס Fressko בשימוש',0]];
+      if(size==='camino')S.splice(2,0,['img/cups/sleeve-oat.jpg','כוס עם שרוול עור',0]);
+      var tr=$('galTrack');tr.innerHTML='';$('galDots').innerHTML='';
+      S.forEach(function(x,i){var im=document.createElement('img');im.src=x[0];im.alt=x[1];if(x[2])im.className='pk';if(i)im.loading='lazy';if(!i){im.id='cupImg';img=im;}tr.appendChild(im);
+        var d=document.createElement('span');if(!i)d.className='on';$('galDots').appendChild(d);});
+      tr.scrollTo({left:0});
+    }
     $('cupName').textContent=p.name;$('cupSub').textContent=p.vol+' · ציפוי קרמי פנימי';$('factVol').textContent=p.vol;
     $('sleevePrice').textContent=p.sleeve;
     var cam=size==='camino';$('sleeveBox').hidden=!cam;$('sleeveNote').hidden=cam;if(!cam)$('sleeve').checked=false;
