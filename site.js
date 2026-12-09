@@ -33,7 +33,7 @@
 (function(){
   var img=document.getElementById('cupImg');if(!img)return;
   var P={bino:{name:'Bino',vol:'230 מ״ל',cup:109,sleeve:60},camino:{name:'Camino',vol:'340 מ״ל',cup:129,sleeve:60}};
-  var size='bino',color='oat',lastKey='',NOFL=['camino-peachy'],NOIN=['camino-oat'],LIFE={breezy:2,espresso:2,coal:1,denim:1,limoncello:1,frost:1,oat:1,peachy:1};
+  var size='bino',color='oat',lastKey='',NOFL=[],NOIN=[],LIFE={breezy:2,espresso:2,coal:1,denim:1,limoncello:1,frost:1,oat:1,peachy:1};
   var $=function(id){return document.getElementById(id);};
   (function(){var tr=$('galTrack'),g=$('gal');
     function idx(){return Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth);}
@@ -47,7 +47,7 @@
     var key=size+'|'+color+'|'+sl;
     if(key!==lastKey){lastKey=key;
       var k=size+'-'+color,S=[['img/cups/box-'+k+'.webp','כוס Fressko '+p.name+' בצבע '+cn+' עם הגליל שלה',1]];
-      if(NOIN.indexOf(k)<0)S.push(['img/cups/in-'+k+'.webp','הציפוי הקרמי בתוך הכוס',1]);
+      if(NOIN.indexOf(k)<0)S.push(k==='camino-oat'?['img/cups/in-camino-oat.jpg','הציפוי הקרמי בתוך הכוס',0]:['img/cups/in-'+k+'.webp','הציפוי הקרמי בתוך הכוס',1]);
       if(NOFL.indexOf(k)<0)S.push(['img/cups/fl-'+k+'.webp',p.name+' בצבע '+cn+' מזווית אחרת',1]);
       for(var l=1;l<=(LIFE[color]||0);l++)S.push(['img/cups/life-'+color+'-'+l+'.jpg','כוס Fressko בצבע '+cn+' בשימוש',0]);
       if(sl)S.push(['img/cups/sleeve-oat.jpg','כוס עם שרוול עור',0]);
