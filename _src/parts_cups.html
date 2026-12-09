@@ -17,19 +17,28 @@
           <button type="button" role="radio" aria-checked="true" data-color="oat" data-name="Oat" style="--c:#d8cbb8" aria-label="Oat"></button>
           <button type="button" role="radio" aria-checked="false" data-color="coal" data-name="Coal" style="--c:#3e3e3e" aria-label="Coal"></button>
           <button type="button" role="radio" aria-checked="false" data-color="espresso" data-name="Espresso" style="--c:#3d251d" aria-label="Espresso"></button>
-          <button type="button" role="radio" aria-checked="false" data-color="khaki" data-name="Khaki" style="--c:#53674e" aria-label="Khaki"></button>
           <button type="button" role="radio" aria-checked="false" data-color="sage" data-name="Sage" style="--c:#a7b3af" aria-label="Sage"></button>
           <button type="button" role="radio" aria-checked="false" data-color="denim" data-name="Denim" style="--c:#545f7e" aria-label="Denim"></button>
-          <button type="button" role="radio" aria-checked="false" data-color="bondi" data-name="Bondi" style="--c:#54a2d3" aria-label="Bondi"></button>
           <button type="button" role="radio" aria-checked="false" data-color="breezy" data-name="Breezy" style="--c:#a9d8d2" aria-label="Breezy"></button>
+          <button type="button" role="radio" aria-checked="false" data-color="frost" data-name="Frost" style="--c:#ececec" aria-label="Frost"></button>
           <button type="button" role="radio" aria-checked="false" data-color="limoncello" data-name="Limoncello" style="--c:#ecdc90" aria-label="Limoncello"></button>
           <button type="button" role="radio" aria-checked="false" data-color="peachy" data-name="Peachy" style="--c:#eba69b" aria-label="Peachy"></button>
-          <button type="button" role="radio" aria-checked="false" data-color="floss" data-name="Floss" style="--c:#d1a8aa" aria-label="Floss"></button>
-          <button type="button" role="radio" aria-checked="false" data-color="pinot" data-name="Pinot" style="--c:#520924" aria-label="Pinot"></button>
+          <button type="button" role="radio" aria-checked="false" data-color="chilli" data-name="Chilli" style="--c:#c1504b" aria-label="Chilli"></button>
         </div>
       </div>
-      <label class="addon"><input type="checkbox" id="sleeve"> <span>להוסיף שרוול עור איטלקי <b>+₪<span id="sleevePrice">60</span></b> <small><s>₪79</s></small></span></label>
-      <p class="addon-note"><span class="todo">צבע השרוול: להשלים</span></p>
+      <div id="sleeveBox">
+        <label class="addon"><input type="checkbox" id="sleeve"> <span>להוסיף שרוול עור <b>+₪<span id="sleevePrice">60</span></b> <small><s>₪79</s></small></span></label>
+        <div class="sleevecols" id="sleeveCols" hidden>
+          <span class="optlabel">צבע השרוול: <b id="sleeveName">Tan</b></span>
+          <div class="swatches small" role="radiogroup" aria-label="צבע השרוול">
+            <button type="button" role="radio" aria-checked="true" data-sleeve="Tan" style="--c:#a8714a" aria-label="Tan"></button>
+            <button type="button" role="radio" aria-checked="false" data-sleeve="Oat" style="--c:#dccbb0" aria-label="Oat"></button>
+            <button type="button" role="radio" aria-checked="false" data-sleeve="Raven" style="--c:#1f1f1f" aria-label="Raven"></button>
+            <button type="button" role="radio" aria-checked="false" data-sleeve="Lemon" style="--c:#ead77a" aria-label="Lemon"></button>
+          </div>
+        </div>
+      </div>
+      <p class="addon-note" id="sleeveNote" hidden>שרוול העור מתאים ל־Camino.</p>
       <div class="buy">
         <span class="price big">₪<span id="cupTotal">109</span></span>
         <div class="qty"><button type="button" data-step="1" aria-label="עוד אחד">+</button><input id="qty" value="1" inputmode="numeric" aria-label="כמות"><button type="button" data-step="-1" aria-label="אחד פחות">−</button></div>
@@ -53,8 +62,8 @@
   <div class="boxes">
     <button type="button" class="box" data-size="bino" data-color="oat"><img src="img/cups/box-bino-oat.webp" alt="Bino בצבע Oat עם הקופסה שלה" loading="lazy"><span>Bino · Oat</span></button>
     <button type="button" class="box" data-size="bino" data-color="espresso"><img src="img/cups/box-bino-espresso.webp" alt="Bino בצבע Espresso עם הקופסה שלה" loading="lazy"><span>Bino · Espresso</span></button>
-    <button type="button" class="box" data-size="camino" data-color="pinot"><img src="img/cups/box-camino-pinot.webp" alt="Camino בצבע Pinot עם הקופסה שלה" loading="lazy"><span>Camino · Pinot</span></button>
-    <button type="button" class="box" data-size="camino" data-color="bondi"><img src="img/cups/box-camino-bondi.webp" alt="Camino בצבע Bondi עם הקופסה שלה" loading="lazy"><span>Camino · Bondi</span></button>
+    <button type="button" class="box" data-size="camino" data-color="chilli"><img src="img/cups/box-camino-chilli.webp" alt="Camino בצבע Chilli עם הקופסה שלה" loading="lazy"><span>Camino · Chilli</span></button>
+    <button type="button" class="box" data-size="camino" data-color="limoncello"><img src="img/cups/box-camino-limoncello.webp" alt="Camino בצבע Limoncello עם הקופסה שלה" loading="lazy"><span>Camino · Limoncello</span></button>
   </div>
 </div></section>
 

@@ -129,7 +129,7 @@ home_cups='''<section class="vidhero light" aria-label="כוסות Fressko">
   <div class="in">
     <div class="label">חדש בחשק</div>
     <h2>כוסות Fressko</h2>
-    <p>ציפוי קרמי בפנים. שני גדלים, 12 צבעים.</p>
+    <p>ציפוי קרמי בפנים. שני גדלים, 10 צבעים.</p>
     <p class="vcap" aria-hidden="true"><span></span></p>
     <div class="btns"><a class="btn" href="cups.html#bino">Bino · 230 מ״ל</a><a class="btn alt" href="cups.html#camino">Camino · 340 מ״ל</a></div>
   </div>

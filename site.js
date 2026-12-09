@@ -41,14 +41,19 @@
     img.alt='כוס Fressko '+p.name+' בצבע '+$('colorName').textContent;
     $('cupName').textContent=p.name;$('cupSub').textContent=p.vol+' · ציפוי קרמי פנימי';$('factVol').textContent=p.vol;
     $('sleevePrice').textContent=p.sleeve;
+    var cam=size==='camino';$('sleeveBox').hidden=!cam;$('sleeveNote').hidden=cam;if(!cam)$('sleeve').checked=false;
+    $('sleeveCols').hidden=!$('sleeve').checked;
     $('cupTotal').textContent=p.cup+($('sleeve').checked?p.sleeve:0);
   }
   document.querySelectorAll('input[name=cupsize]').forEach(function(r){r.addEventListener('change',function(){size=r.value;render();});});
-  document.querySelectorAll('.swatches button').forEach(function(b){b.addEventListener('click',function(){
-    document.querySelectorAll('.swatches button').forEach(function(x){x.setAttribute('aria-checked',String(x===b));});
+  document.querySelectorAll('.swatches [data-color]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.swatches [data-color]').forEach(function(x){x.setAttribute('aria-checked',String(x===b));});
     color=b.getAttribute('data-color');$('colorName').textContent=b.getAttribute('data-name');render();
   });});
   $('sleeve').addEventListener('change',render);
+  document.querySelectorAll('[data-sleeve]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-sleeve]').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});
+    $('sleeveName').textContent=b.getAttribute('data-sleeve');});});
   function fromHash(){var h=location.hash.replace('#','');if(P[h]){size=h;var r=document.querySelector('input[name=cupsize][value='+h+']');if(r)r.checked=true;render();
     var c=document.getElementById('cup');if(c)setTimeout(function(){c.scrollIntoView({block:'start'});},30);}}
   window.addEventListener('hashchange',fromHash);fromHash();render();

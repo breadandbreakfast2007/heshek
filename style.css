@@ -391,3 +391,6 @@ header nav.chips a{border-bottom-width:1.5px;padding-block:8px}
 body:has(.hero.onyx) header{border-bottom:0;box-shadow:none}.hero.onyx{border:0;margin-top:0}
 .hero.onyx{min-height:calc(100svh - var(--hdr,150px) + 18vh)}
 .hero.onyx .in{padding-block:0 18vh;align-self:center}
+.sleevecols{margin:8px 0 4px}
+.swatches.small button{width:30px;height:30px}
+.cupx .swatches.small button{width:30px;height:30px}
