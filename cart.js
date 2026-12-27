@@ -15,7 +15,7 @@
     '<ul class="dr-list" id="drList"></ul><p class="dr-empty" id="drEmpty">הסל עוד ריק.</p>'+
     '<div class="dr-foot" id="drFoot"><div class="dr-sum"><span>סה״כ</span><b id="drTotal"></b></div>'+
     '<p class="dr-note">משלוח לנקודת איסוף ₪25 · חינם מעל ₪200 · איסוף חינם מברד אנד ברקפסט, רעננה</p>'+
-    '<button type="button" class="btn dr-go" id="drGo">לקופה</button><p class="dr-msg" id="drMsg" aria-live="polite"></p></div></aside>';
+    '<p class="dr-note dr-pay">התשלום כרגע ב־Bit או ב־PayBox: אחרי ההזמנה נשלח לכם קישור. בקרוב גם כרטיס אשראי, Apple Pay ו־Google Pay.</p><button type="button" class="btn dr-go" id="drGo">לקופה</button><p class="dr-msg" id="drMsg" aria-live="polite"></p></div></aside>';
   document.body.appendChild(d);
   var last=null;function open(){last=document.activeElement;render();d.hidden=false;document.documentElement.classList.add('noscroll');var x=d.querySelector('.dr-x');x&&x.focus()}
   function close(){d.hidden=true;document.documentElement.classList.remove('noscroll');if(last&&last.focus)last.focus()}
