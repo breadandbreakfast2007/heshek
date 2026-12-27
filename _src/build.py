@@ -72,7 +72,7 @@ _R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VER=hashlib.md5((open(os.path.join(_R,'style.css'),'rb').read()+open(os.path.join(_R,'site.js'),'rb').read()+open(os.path.join(_R,'cart.js'),'rb').read())).hexdigest()[:8]
 
 def chips(active):
-    L=[('shop.html','דריפ באגז')]+[x for x in NAV if x[0]!='shop.html']
+    L=NAV
     return ''.join('<a href="%s"%s>%s</a>'%(h,' aria-current="page"' if h==active else '',t) for h,t in L)
 
 def page(fn,title,desc,body,active=None,ld=''):
