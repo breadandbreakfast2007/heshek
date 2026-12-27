@@ -449,3 +449,5 @@ html.noscroll{overflow:hidden}
 .legal .prose{max-width:720px}
 .legal h2{font-size:1.35rem;margin:28px 0 8px}
 .legal p,.legal li{margin-bottom:8px}
+
+.pinfo h2.pname{font-size:clamp(2.4rem,8vw,3.4rem)}

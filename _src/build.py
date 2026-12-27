@@ -13,6 +13,15 @@ LAYOUT='''<!doctype html>
 <link rel="canonical" href="https://heshek.coffee/{fn}">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="חשק">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://heshek.coffee/{fn}">
+<meta property="og:image" content="https://heshek.coffee/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
@@ -55,7 +64,9 @@ LAYOUT='''<!doctype html>
 </body>
 </html>
 '''
-import hashlib,os
+import hashlib,os,sys
+sys.path.insert(0,R)
+from ld import ORG,CUPS,SHOP
 _R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VER=hashlib.md5((open(os.path.join(_R,'style.css'),'rb').read()+open(os.path.join(_R,'site.js'),'rb').read()+open(os.path.join(_R,'cart.js'),'rb').read())).hexdigest()[:8]
 
@@ -63,8 +74,8 @@ def chips(active):
     L=[('shop.html','דריפ באגז')]+[x for x in NAV if x[0]!='shop.html']
     return ''.join('<a href="%s"%s>%s</a>'%(h,' aria-current="page"' if h==active else '',t) for h,t in L)
 
-def page(fn,title,desc,body,active=None):
-    html=LAYOUT.format(fn='' if fn=='index.html' else fn,title=title,desc=desc,body=body,nav=nav(active),fnav=nav(None),chips=chips(active),ver=VER)
+def page(fn,title,desc,body,active=None,ld=''):
+    html=LAYOUT.format(ld=ld,fn='' if fn=='index.html' else fn,title=title,desc=desc,body=body,nav=nav(active),fnav=nav(None),chips=chips(active),ver=VER)
     open(os.path.join(R,'..',fn),'w',encoding='utf-8').write(html)
 
 def L(s):  # in-page anchors -> pages
@@ -135,7 +146,7 @@ home_cups='''<section class="vidhero light" aria-label="כוסות Fressko">
   </div>
 </section>'''
 page('index.html','חשק, חברה של קפה','דריפ באגז של חשק. קורעים, תולים, מוזגים.',
-     '\n\n'.join([hero,home_shop,home_cups,home_how,where,home_biz,home_story,insta]))
+     '\n\n'.join([hero,home_shop,home_cups,home_how,where,home_biz,home_story,insta]),ld=ORG)
 
 # ---------- shop ----------
 page('shop.html','חנות | חשק','דריפ באגז, קפה ומארזים של חשק.','''<div class="pagehead sun"><div class="in">
@@ -153,7 +164,7 @@ page('shop.html','חנות | חשק','דריפ באגז, קפה ומארזים �
   <div class="grid">
 '''+'\n'.join(cards_c)+'''
   </div>
-</div></section>''','shop.html')
+</div></section>''','shop.html',ld=SHOP)
 
 # ---------- product ----------
 page('product.html','אינדונזיה | חשק','דריפ באגז אינדונזיה של חשק.','''<section><div class="in">
@@ -202,7 +213,7 @@ page('cups.html','כוסות | חשק','כוסות Fressko עם ציפוי קר�
   <h1>כוסות Fressko</h1>
   <p>כוס תרמית עם ציפוי קרמי בפנים, בשני גדלים.</p>
 </div></div>
-'''+cups,'cups.html')
+'''+cups,'cups.html',ld=CUPS)
 
 # ---------- how ----------
 how_page=how.replace('<h2>איך מכינים</h2>','<h2>שלושה צעדים</h2>')
@@ -223,7 +234,7 @@ page('how.html','איך מכינים | חשק','איך מכינים דריפ ב�
 ''','how.html')
 
 # ---------- business ----------
-page('business.html','לעסקים ואירועים | חשק','דריפ באגז עם המותג שלכם: לחברות, לאירועים, לבתי קלייה ולבתי קפה.',biz,'business.html')
+page('business.html','לעסקים ואירועים | חשק','דריפ באגז עם המותג שלכם: לחברות, לאירועים, לבתי קלייה ולבתי קפה.',biz.replace('<h2>דריפ באגז עם המותג שלכם</h2>','<h1>דריפ באגז עם המותג שלכם</h1>',1),'business.html')
 
 # ---------- story ----------
 page('story.html','הסיפור | חשק','למה חשק, ומי מאחוריו.','''<div class="pagehead blush"><div class="in">
