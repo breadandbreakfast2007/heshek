@@ -211,11 +211,22 @@ page('product.html','אינדונזיה | חשק','דריפ באגז אינדו�
 </div></section>''')
 
 # ---------- cups ----------
-page('cups.html','כוסות | חשק','כוסות Fressko עם ציפוי קרמי: Bino ו־Camino.','''<div class="pagehead sky"><div class="in">
+CUPFAQ=[
+ ('כמה זמן הקפה נשאר חם?','עד 3 שעות, תלוי בשימוש. מבחוץ הכוס לא מתחממת, אז נוח להחזיק אותה.'),
+ ('מה ההבדל בין Bino ל־Camino?','Bino מכילה 230 מ״ל, ו־Camino מכילה 340 מ״ל. שרוול העור מתאים ל־Camino.'),
+ ('אפשר לשים בה משקה קר?','כן. הבידוד עובד גם למשקאות קרים.'),
+ ('היא נכנסת מתחת למכונת קפה ולמחזיק כוסות באוטו?','כן. היא נכנסת מתחת למכונות קפה רגילות ולמחזיקי כוסות רגילים ברכב.'),
+ ('אפשר לשטוף במדיח?','ממליצים לשטוף את הכוס ביד. המכסה עצמו מתאים למדיח. לא מכניסים את הכוס למיקרוגל.'),
+ ('היא מגיעה באריזת מתנה?','כן. כל כוס מגיעה בגליל קרטון בצבע שלה.'),
+]
+import json as _json
+cupfaq_html='<section id="faq" class="cupfaq"><div class="in"><h2>שאלות על הכוסות</h2><p class="faqsrc">המידע לפי היצרנית, Made by Fressko האוסטרלית.</p><div class="faq">'+''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in CUPFAQ)+'</div></div></section>'
+cupfaq_ld='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in CUPFAQ]},ensure_ascii=False)+'</script>'
+page('cups.html','כוס תרמית Fressko עם ציפוי קרמי | חשק','כוסות Fressko עם ציפוי קרמי, Bino ‏230 מ״ל ו־Camino ‏340 מ״ל. שומרות על הקפה חם עד 3 שעות, בלי טעם של מתכת. משלוח לנקודת איסוף או איסוף מרעננה.','''<div class="pagehead sky"><div class="in">
   <h1>כוסות Fressko</h1>
   <p>כוס תרמית עם ציפוי קרמי בפנים, בשני גדלים.</p>
 </div></div>
-'''+cups,'cups.html',ld=CUPS)
+'''+cups+cupfaq_html,'cups.html',ld=CUPS+cupfaq_ld)
 
 # ---------- how (drip bag guide) ----------
 page('how.html','דריפ באג: מה זה ואיך מכינים | חשק','מה זה דריפ באג, איך מכינים אותו בשלושה צעדים, כמה מים ובאיזו טמפרטורה. בלי מכונה ובלי ציוד.','''<div class="pagehead sky"><div class="in">
