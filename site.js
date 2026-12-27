@@ -3,16 +3,7 @@
   if(btn&&nav){
     btn.addEventListener('click',function(){var open=nav.hidden;nav.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
   }
-  var n=0,count=document.getElementById('count');if(count)count.setAttribute('data-zero','');
-  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
-    if(b.hasAttribute('data-soon')){b.textContent='נעדכן אותך';b.disabled=true;return;}
-    n+=parseInt((document.getElementById('qty')||{}).value||1,10)||1;if(count){count.textContent=n;count.removeAttribute('data-zero');}
-    var t=b.textContent;b.textContent='נוסף ✓';setTimeout(function(){b.textContent=t;},1200);
-  });});
-  var f=document.getElementById('bizform');
-  if(f)f.addEventListener('submit',function(e){
-    e.preventDefault();document.getElementById('formmsg').textContent='זו גרסת בדיקה. הטופס עוד לא שולח.';
-  });
+  document.querySelectorAll('.add[data-soon]').forEach(function(b){b.addEventListener('click',function(){b.textContent='נעדכן אותך';b.disabled=true;});});
   document.querySelectorAll('[data-filter]').forEach(function(c){c.addEventListener('click',function(){
     var v=c.getAttribute('data-filter');
     document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',String(x===c));});
@@ -32,7 +23,7 @@
 })();
 (function(){
   var img=document.getElementById('cupImg');if(!img)return;
-  var P={bino:{name:'Bino',vol:'230 מ״ל',cup:109,sleeve:60},camino:{name:'Camino',vol:'340 מ״ל',cup:129,sleeve:60}};
+  var P={bino:{name:'Bino',vol:'230 מ״ל',cup:119,sleeve:79},camino:{name:'Camino',vol:'340 מ״ל',cup:129,sleeve:79}};
   var size='bino',color='oat',lastKey='',NOFL=[],NOIN=[],LIFE={breezy:2,espresso:2,coal:1,denim:1,limoncello:1,frost:1,oat:1,peachy:1};
   var $=function(id){return document.getElementById(id);};
   (function(){var tr=$('galTrack'),g=$('gal');
@@ -75,6 +66,19 @@
   function fromHash(){var h=location.hash.replace('#','');if(P[h]){size=h;var r=document.querySelector('input[name=cupsize][value='+h+']');if(r)r.checked=true;render();
     var c=document.getElementById('cup');if(c)setTimeout(function(){c.scrollIntoView({block:'start'});},30);}}
   window.addEventListener('hashchange',fromHash);fromHash();render();
+  var addB=document.querySelector('#cup .add'),stockEl=$('stock');
+  function stock(){if(!window.HK||!stockEl)return;var h='fressko-'+size,c=$('colorName').textContent;
+    HK.variants(h).then(function(vs){if(!vs)return;var v=vs.filter(function(x){return x.selectedOptions.some(function(s){return s.value===c})})[0];
+      if(!v){stockEl.textContent='';return}
+      var q=v.quantityAvailable;addB.disabled=!v.availableForSale;
+      stockEl.textContent=!v.availableForSale?'אזל במלאי':(q!=null&&q<=3?(q===1?'נשארה אחרונה':'נשארו '+q+' אחרונות'):'');
+      addB.textContent=v.availableForSale?'הוספה לסל':'אזל';});}
+  var _r=render;render=function(){_r();stock();};
+  if(addB)addB.addEventListener('click',function(){if(!window.HK)return;var p=P[size],q=Math.max(1,parseInt($('qty').value,10)||1),c=$('colorName').textContent;
+    HK.add({h:'fressko-'+size,o:{'צבע':c},q:q,t:'כוס Fressko '+p.name,s:p.vol+' · '+c,p:p.cup});
+    if(size==='camino'&&$('sleeve').checked){var sc=$('sleeveName').textContent;HK.add({h:'leather-sleeve',o:{'צבע':sc},q:q,t:'שרוול עור ל־Camino',s:sc,p:p.sleeve});}
+    HK.open();});
+  stock();
   document.querySelectorAll('.boxes .box').forEach(function(bx){bx.addEventListener('click',function(){
     size=bx.getAttribute('data-size');var r=document.querySelector('input[name=cupsize][value='+size+']');if(r)r.checked=true;
     var sw=document.querySelector('.swatches [data-color='+bx.getAttribute('data-color')+']');if(sw)sw.click();else render();
@@ -93,3 +97,17 @@
 (function(){var h=document.querySelector('.hero.onyx');if(!h)return;
   function set(){var t=h.getBoundingClientRect().top+window.scrollY;document.documentElement.style.setProperty('--hdr',t+'px');}
   set();window.addEventListener('resize',set);})();
+
+(function(){
+  var TO='info@heshek.coffee';
+  document.querySelectorAll('form.leadform').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();var m=f.querySelector('[aria-live]'),b=f.querySelector('button[type=submit]');
+    var data={};new FormData(f).forEach(function(v,k){data[k]=v});
+    if(!Object.keys(data).some(function(k){return k!=='_subject'&&String(data[k]).trim()})){m.textContent='כתבו לנו משהו קודם :)';return}
+    data._subject=f.dataset.subject||'הודעה מהאתר של חשק';data._template='table';data._captcha='false';
+    b.disabled=true;m.textContent='שולחים…';
+    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true'&&j.success!==true)throw 0;f.reset();m.textContent='תודה! קיבלנו ונחזור אליכם בהקדם.'})
+      .catch(function(){m.textContent='משהו לא עבד. אפשר לכתוב לנו ישירות ל־'+TO;}).then(function(){b.disabled=false});
+  })});
+})();

@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://heshek.coffee/product.html">
 <title>אינדונזיה | חשק</title>
 <meta name="description" content="דריפ באגז אינדונזיה של חשק.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=f19f7216">
+<link rel="stylesheet" href="style.css?v=89b0a0be">
 </head>
 <body>
 <div class="wrap">
 
-<div class="draftbar"><div class="in">טיוטה לעיון. מה שמסומן ב<span class="todo" style="font-size:.75rem">להחלפה</span> מחכה לחומרים או לפרטים.</div></div>
 
 <header>
   <div class="in">
@@ -57,18 +56,18 @@
         <dt>בכל שקית</dt><dd>12 גרם</dd>
       </dl>
       <fieldset class="opts"><legend class="sr-only">גודל</legend>
-        <label><input type="radio" name="size" value="box" checked> קופסה של 10 · ₪75</label>
-        <label><input type="radio" name="size" value="one"> שקית בודדת · ₪10</label>
+        <label><input type="radio" name="size" value="box" checked data-opt="אריזה=קופסה של 10" data-price="75" data-sub="קופסה של 10"> קופסה של 10 · ₪75</label>
+        <label><input type="radio" name="size" value="one" data-opt="אריזה=שקית בודדת" data-price="10" data-sub="שקית בודדת"> שקית בודדת · ₪10</label>
       </fieldset>
       <div class="buy">
         <div class="qty"><button type="button" data-step="1" aria-label="עוד אחד">+</button><input id="qty" value="1" inputmode="numeric" aria-label="כמות"><button type="button" data-step="-1" aria-label="אחד פחות">−</button></div>
-        <button class="add" type="button">הוספה לסל</button>
+        <button class="add" type="button" data-handle="drip-sumatra" data-radio="size" data-qty="qty" data-title="דריפ באגז אינדונזיה">הוספה לסל</button>
       </div>
       <div class="mini">
         <b>קורעים. תולים. מוזגים.</b>
         <span>בלי ציוד מיוחד, בלי התעסקות. <a href="how.html">איך מכינים</a></span>
       </div>
-      <p><span class="todo">משלוח: זמנים ועלות</span></p>
+      <p class="shipnote">משלוח לנקודת איסוף ₪25, חינם בהזמנה מעל ₪200. אפשר גם לאסוף בחינם מברד אנד ברקפסט ברעננה.</p>
     </div>
   </div>
 </div></section>
@@ -77,12 +76,13 @@
 <footer>
   <div class="in">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="חשק, חברה של קפה"></a>
-    <nav aria-label="תחתון"><a href="shop.html">חנות</a><a href="cups.html">כוסות</a><a href="how.html">איך מכינים</a><a href="business.html">לעסקים ואירועים</a><a href="story.html">הסיפור</a><a href="contact.html">צרו קשר</a><a href="#">תקנון</a><a href="#">משלוחים והחזרות</a><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener">אינסטגרם</a></nav>
+    <nav aria-label="תחתון"><a href="shop.html">חנות</a><a href="cups.html">כוסות</a><a href="how.html">איך מכינים</a><a href="business.html">לעסקים ואירועים</a><a href="story.html">הסיפור</a><a href="contact.html">צרו קשר</a><a href="terms.html">תקנון</a><a href="shipping.html">משלוחים והחזרות</a><a href="privacy.html">פרטיות</a><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener">אינסטגרם</a></nav>
     <small>ברד אנד ברקפסט בע״מ · ח.פ. 513969154 · ז׳בוטינסקי 3, רעננה</small>
   </div>
 </footer>
 
 </div>
-<script src="site.js?v=f19f7216"></script>
+<script src="cart.js?v=89b0a0be"></script>
+<script src="site.js?v=89b0a0be"></script>
 </body>
 </html>

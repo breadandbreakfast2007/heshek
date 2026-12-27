@@ -10,7 +10,7 @@ LAYOUT='''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://heshek.coffee/{fn}">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,6 @@ LAYOUT='''<!doctype html>
 <body>
 <div class="wrap">
 
-<div class="draftbar"><div class="in">טיוטה לעיון. מה שמסומן ב<span class="todo" style="font-size:.75rem">להחלפה</span> מחכה לחומרים או לפרטים.</div></div>
 
 <header>
   <div class="in">
@@ -45,26 +44,27 @@ LAYOUT='''<!doctype html>
 <footer>
   <div class="in">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="חשק, חברה של קפה"></a>
-    <nav aria-label="תחתון">{fnav}<a href="#">תקנון</a><a href="#">משלוחים והחזרות</a><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener">אינסטגרם</a></nav>
+    <nav aria-label="תחתון">{fnav}<a href="terms.html">תקנון</a><a href="shipping.html">משלוחים והחזרות</a><a href="privacy.html">פרטיות</a><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener">אינסטגרם</a></nav>
     <small>ברד אנד ברקפסט בע״מ · ח.פ. 513969154 · ז׳בוטינסקי 3, רעננה</small>
   </div>
 </footer>
 
 </div>
+<script src="cart.js?v={ver}"></script>
 <script src="site.js?v={ver}"></script>
 </body>
 </html>
 '''
 import hashlib,os
 _R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER=hashlib.md5((open(os.path.join(_R,'style.css'),'rb').read()+open(os.path.join(_R,'site.js'),'rb').read())).hexdigest()[:8]
+VER=hashlib.md5((open(os.path.join(_R,'style.css'),'rb').read()+open(os.path.join(_R,'site.js'),'rb').read()+open(os.path.join(_R,'cart.js'),'rb').read())).hexdigest()[:8]
 
 def chips(active):
     L=[('shop.html','דריפ באגז')]+[x for x in NAV if x[0]!='shop.html']
     return ''.join('<a href="%s"%s>%s</a>'%(h,' aria-current="page"' if h==active else '',t) for h,t in L)
 
 def page(fn,title,desc,body,active=None):
-    html=LAYOUT.format(title=title,desc=desc,body=body,nav=nav(active),fnav=nav(None),chips=chips(active),ver=VER)
+    html=LAYOUT.format(fn='' if fn=='index.html' else fn,title=title,desc=desc,body=body,nav=nav(active),fnav=nav(None),chips=chips(active),ver=VER)
     open(os.path.join(R,'..',fn),'w',encoding='utf-8').write(html)
 
 def L(s):  # in-page anchors -> pages
@@ -181,18 +181,18 @@ page('product.html','אינדונזיה | חשק','דריפ באגז אינדו�
         <dt>בכל שקית</dt><dd>12 גרם</dd>
       </dl>
       <fieldset class="opts"><legend class="sr-only">גודל</legend>
-        <label><input type="radio" name="size" value="box" checked> קופסה של 10 · ₪75</label>
-        <label><input type="radio" name="size" value="one"> שקית בודדת · ₪10</label>
+        <label><input type="radio" name="size" value="box" checked data-opt="אריזה=קופסה של 10" data-price="75" data-sub="קופסה של 10"> קופסה של 10 · ₪75</label>
+        <label><input type="radio" name="size" value="one" data-opt="אריזה=שקית בודדת" data-price="10" data-sub="שקית בודדת"> שקית בודדת · ₪10</label>
       </fieldset>
       <div class="buy">
         <div class="qty"><button type="button" data-step="1" aria-label="עוד אחד">+</button><input id="qty" value="1" inputmode="numeric" aria-label="כמות"><button type="button" data-step="-1" aria-label="אחד פחות">−</button></div>
-        <button class="add" type="button">הוספה לסל</button>
+        <button class="add" type="button" data-handle="drip-sumatra" data-radio="size" data-qty="qty" data-title="דריפ באגז אינדונזיה">הוספה לסל</button>
       </div>
       <div class="mini">
         <b>קורעים. תולים. מוזגים.</b>
         <span>בלי ציוד מיוחד, בלי התעסקות. <a href="how.html">איך מכינים</a></span>
       </div>
-      <p><span class="todo">משלוח: זמנים ועלות</span></p>
+      <p class="shipnote">משלוח לנקודת איסוף ₪25, חינם בהזמנה מעל ₪200. אפשר גם לאסוף בחינם מברד אנד ברקפסט ברעננה.</p>
     </div>
   </div>
 </div></section>''')
@@ -220,12 +220,7 @@ page('how.html','איך מכינים | חשק','איך מכינים דריפ ב�
     <div class="tip"><h3>בלי ציוד מיוחד</h3><p>קומקום, מיחם או מים חמים ממכונה במשרד. זה מספיק.</p></div>
   </div>
 </div></section>
-<section><div class="in">
-  <div class="head"><h2>שאלות</h2></div>
-  <div class="faq">
-    <details><summary>אפשר להוסיף חלב?</summary><p><span class="todo">תשובה ממך</span></p></details>
-  </div>
-</div></section>''','how.html')
+''','how.html')
 
 # ---------- business ----------
 page('business.html','לעסקים ואירועים | חשק','דריפ באגז עם המותג שלכם: לחברות, לאירועים, לבתי קלייה ולבתי קפה.',biz,'business.html')
@@ -247,7 +242,7 @@ page('contact.html','צרו קשר | חשק','איך מגיעים לחשק.','''
     <div class="way"><span class="label">אינסטגרם</span><b><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener" dir="ltr">@heshek.coffee</a></b></div>
     <div class="way"><span class="label">לעסקים ואירועים</span><b><a href="business.html">לבקשת הצעת מחיר</a></b></div>
   </div>
-  <form id="bizform" class="leadform" novalidate>
+  <form id="contactform" class="leadform" data-subject="הודעה מהאתר של חשק" novalidate>
     <h3>השאירו הודעה</h3>
     <div class="f2">
       <label for="c-name">שם<input id="c-name" name="name" autocomplete="name"></label>
@@ -303,6 +298,63 @@ page('subscription.html','מנוי | חשק','מנוי הדריפ באגז של 
       <dt>משלוח</dt><dd><span class="todo">ימים ועלות</span></dd>
       <dt>עצירה וביטול</dt><dd><span class="todo">תנאים</span></dd>
     </dl>
-    <div class="buy"><button class="add" type="button">זה המנוי שלי</button></div>
+    <div class="buy"><button class="add" type="button" data-soon>עדכנו אותי כשנפתח</button></div>
   </div>
 </div></section>''')
+# ---------- legal (drafts for Ron's approval) ----------
+BIZ='חשק מופעל על ידי ברד אנד ברקפסט בע״מ, ח.פ. 513969154, ז׳בוטינסקי 3, רעננה. מייל: <a href="mailto:info@heshek.coffee" dir="ltr">info@heshek.coffee</a>.'
+def legal(fn,title,h1,body):
+    page(fn,title+' | חשק',title+' של חשק.','''<div class="pagehead"><div class="in"><h1>%s</h1></div></div>
+<section class="legal"><div class="in"><div class="prose">
+<p>%s</p>
+%s
+<p><small>עודכן לאחרונה: דצמבר 2026</small></p>
+</div></div></section>'''%(h1,BIZ,body))
+legal('shipping.html','משלוחים והחזרות','משלוחים והחזרות','''
+<h2>איך זה עובד</h2>
+<p>מזמינים באתר. בשלב הזה התשלום הוא ב־Bit או ב־PayBox: אחרי ההזמנה נשלח לכם קישור לתשלום. ברגע שהתשלום מתקבל, אנחנו אורזים ושולחים.</p>
+<h2>משלוח לנקודת איסוף</h2>
+<ul>
+<li>₪25 להזמנה. בהזמנה מעל ₪200 המשלוח עלינו.</li>
+<li>החבילה מגיעה לנקודת האיסוף שבחרתם תוך 2–4 ימי עסקים מהתשלום. כשהיא מחכה לכם, תקבלו הודעה.</li>
+<li>החבילה מחכה בנקודה כמה ימים. אם לא אספתם אותה בזמן, היא חוזרת אלינו, ונתאם איתכם משלוח חוזר.</li>
+</ul>
+<h2>איסוף עצמי מרעננה</h2>
+<p>אפשר לאסוף בחינם מברד אנד ברקפסט, ז׳בוטינסקי 3, רעננה, בשעות הפתיחה. נעדכן אתכם כשההזמנה מוכנה.</p>
+<h2>ביטול עסקה והחזרות</h2>
+<ul>
+<li>כוסות ושרוולים: אפשר לבטל תוך 14 ימים מהיום שקיבלתם את המוצר, כל עוד לא השתמשתם בו והוא באריזה המקורית. ההחזרה על חשבונכם, או במסירה בבית הקפה ברעננה.</li>
+<li>קפה ודריפ באגז: זה מוצר מזון, ולכן אי אפשר להחזיר אותו אחרי שנמסר, אלא אם הגיע פגום.</li>
+<li>הזיכוי יגיע תוך 14 ימים מהיום שקיבלנו את הודעת הביטול, באותו אמצעי תשלום. לפי החוק, אנחנו רשאים לנכות דמי ביטול של 5% ממחיר העסקה או ₪100, הנמוך מביניהם.</li>
+<li>את הודעת הביטול שולחים במייל ל־info@heshek.coffee, עם שם ומספר הזמנה.</li>
+</ul>
+<h2>הגיע פגום או לא נכון?</h2>
+<p>כתבו לנו תוך 7 ימים, רצוי עם תמונה. נחליף או נחזיר את הכסף, והמשלוח עלינו.</p>''')
+legal('terms.html','תקנון','תקנון האתר','''
+<h2>כללי</h2>
+<p>האתר heshek.coffee מוכר קפה, דריפ באגז, כוסות ומוצרים נלווים. ההזמנה באתר כפופה לתקנון הזה ולחוק הגנת הצרכן.</p>
+<h2>מחירים ומלאי</h2>
+<ul>
+<li>המחירים באתר בשקלים וכוללים מע״מ. דמי המשלוח מופיעים בקופה לפני התשלום.</li>
+<li>המלאי מתעדכן באתר. אם בכל זאת מוצר אזל אחרי שהזמנתם, נעדכן אתכם ונציע מוצר אחר או החזר מלא.</li>
+<li>תמונות המוצרים להמחשה. גוון הצבע יכול להיראות קצת אחרת במסך.</li>
+</ul>
+<h2>תשלום</h2>
+<p>בשלב הזה התשלום הוא ב־Bit או ב־PayBox, בקישור שנשלח אחרי ההזמנה. ההזמנה יוצאת אחרי שהתשלום מתקבל. אם התשלום לא מתקבל תוך 48 שעות, ההזמנה מתבטלת.</p>
+<h2>משלוחים, ביטולים והחזרות</h2>
+<p>הכל מפורט בעמוד <a href="shipping.html">משלוחים והחזרות</a>.</p>
+<h2>אחריות</h2>
+<p>כוסות Fressko מגיעות עם האחריות של היצרן לפגמי ייצור. האחריות לא חלה על נזק משימוש לא נכון, נפילה או מדיח כלים, אם היצרן לא מתיר אותו.</p>
+<h2>קניין רוחני</h2>
+<p>התכנים, האיורים והתמונות באתר שייכים לחשק או לבעלי הזכויות בהם. אין להעתיק אותם בלי אישור.</p>
+<h2>יצירת קשר</h2>
+<p>לכל שאלה: info@heshek.coffee.</p>''')
+legal('privacy.html','מדיניות פרטיות','מדיניות פרטיות','''
+<h2>מה אנחנו אוספים</h2>
+<p>שם, טלפון, מייל וכתובת שאתם מוסרים בהזמנה או בטופס יצירת קשר, ופרטי ההזמנה עצמה.</p>
+<h2>בשביל מה</h2>
+<p>כדי לטפל בהזמנה, לשלוח אותה ולחזור אליכם. נשלח לכם עדכונים ותוכן שיווקי רק אם אישרתם את זה.</p>
+<h2>עם מי זה משותף</h2>
+<p>רק עם מי שעוזר לנו לספק את ההזמנה: פלטפורמת החנות (Shopify), אמצעי התשלום וחברת המשלוחים. אנחנו לא מוכרים מידע לאף אחד.</p>
+<h2>הזכויות שלכם</h2>
+<p>אפשר לבקש לראות, לתקן או למחוק את המידע שלכם. כתבו ל־info@heshek.coffee.</p>''')

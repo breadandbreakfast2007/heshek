@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://heshek.coffee/cups.html">
 <title>כוסות | חשק</title>
 <meta name="description" content="כוסות Fressko עם ציפוי קרמי: Bino ו־Camino.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=f19f7216">
+<link rel="stylesheet" href="style.css?v=89b0a0be">
 </head>
 <body>
 <div class="wrap">
 
-<div class="draftbar"><div class="in">טיוטה לעיון. מה שמסומן ב<span class="todo" style="font-size:.75rem">להחלפה</span> מחכה לחומרים או לפרטים.</div></div>
 
 <header>
   <div class="in">
@@ -70,7 +69,7 @@
         </div>
       </div>
       <div id="sleeveBox">
-        <label class="addon"><input type="checkbox" id="sleeve"> <span>להוסיף שרוול עור <b>+₪<span id="sleevePrice">60</span></b> <small><s>₪79</s></small></span></label>
+        <label class="addon"><input type="checkbox" id="sleeve"> <span>להוסיף שרוול עור <b>+₪<span id="sleevePrice">79</span></b></span></label>
         <div class="sleevecols" id="sleeveCols" hidden>
           <span class="optlabel">צבע השרוול: <b id="sleeveName">Tan</b></span>
           <div class="swatches small" role="radiogroup" aria-label="צבע השרוול">
@@ -83,10 +82,11 @@
       </div>
       <p class="addon-note" id="sleeveNote" hidden>שרוול העור מתאים ל־Camino.</p>
       <div class="buy">
-        <span class="price big">₪<span id="cupTotal">109</span></span>
+        <span class="price big">₪<span id="cupTotal">119</span></span>
         <div class="qty"><button type="button" data-step="1" aria-label="עוד אחד">+</button><input id="qty" value="1" inputmode="numeric" aria-label="כמות"><button type="button" data-step="-1" aria-label="אחד פחות">−</button></div>
         <button class="add" type="button">הוספה לסל</button>
       </div>
+      <p class="stock" id="stock" aria-live="polite"></p>
       <dl class="facts">
         <dt>נפח</dt><dd id="factVol">230 מ״ל</dd>
         <dt>בפנים</dt><dd>ציפוי קרמי</dd>
@@ -94,7 +94,7 @@
         <dt>נכנסת</dt><dd>מתחת למכונת אספרסו ולמחזיק כוס ברכב</dd>
         <dt>שמירת חום</dt><dd>עד 3 שעות (לפי Fressko)</dd>
       </dl>
-      <p><span class="todo">משלוח: זמנים ועלות</span></p>
+      <p class="shipnote">משלוח לנקודת איסוף ₪25, חינם בהזמנה מעל ₪200. אפשר גם לאסוף בחינם מברד אנד ברקפסט ברעננה.</p>
     </div>
   </div>
 </div></section>
@@ -121,7 +121,7 @@
   </div>
 </div></section>
 
-<section id="bundle"><div class="in">
+<section id="bundle" hidden><div class="in">
   <div class="head"><h2>כוס וקפה, ביחד</h2><p>כוס לבחירה עם קופסה של 10 דריפ באגז.</p></div>
   <div class="bundles">
     <article class="bundle">
@@ -141,12 +141,13 @@
 <footer>
   <div class="in">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="חשק, חברה של קפה"></a>
-    <nav aria-label="תחתון"><a href="shop.html">חנות</a><a href="cups.html">כוסות</a><a href="how.html">איך מכינים</a><a href="business.html">לעסקים ואירועים</a><a href="story.html">הסיפור</a><a href="contact.html">צרו קשר</a><a href="#">תקנון</a><a href="#">משלוחים והחזרות</a><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener">אינסטגרם</a></nav>
+    <nav aria-label="תחתון"><a href="shop.html">חנות</a><a href="cups.html">כוסות</a><a href="how.html">איך מכינים</a><a href="business.html">לעסקים ואירועים</a><a href="story.html">הסיפור</a><a href="contact.html">צרו קשר</a><a href="terms.html">תקנון</a><a href="shipping.html">משלוחים והחזרות</a><a href="privacy.html">פרטיות</a><a href="https://www.instagram.com/heshek.coffee/" target="_blank" rel="noopener">אינסטגרם</a></nav>
     <small>ברד אנד ברקפסט בע״מ · ח.פ. 513969154 · ז׳בוטינסקי 3, רעננה</small>
   </div>
 </footer>
 
 </div>
-<script src="site.js?v=f19f7216"></script>
+<script src="cart.js?v=89b0a0be"></script>
+<script src="site.js?v=89b0a0be"></script>
 </body>
 </html>
