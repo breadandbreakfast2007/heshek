@@ -1,6 +1,6 @@
 /* חשק: סל קניות שמתחבר לקופה של Shopify (Storefront API) */
 (function(){
-  var CFG={shop:'',token:'',api:'2026-04'};   // shop: xxx.myshopify.com · token: Headless public access token
+  var CFG={shop:'byba1n-vd.myshopify.com',token:'f70b27f90aa77a5855a105680ea98b87',api:'2026-04'};   // shop: xxx.myshopify.com · token: Headless public access token
   var KEY='hk-cart',cart=[];
   try{cart=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){cart=[]}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
