@@ -145,7 +145,7 @@ home_cups='''<section class="vidhero light" aria-label="כוסות Fressko">
     <div class="btns"><a class="btn" href="cups.html#bino">Bino · 230 מ״ל</a><a class="btn alt" href="cups.html#camino">Camino · 340 מ״ל</a></div>
   </div>
 </section>'''
-page('index.html','חשק, חברה של קפה','דריפ באגז של חשק. קורעים, תולים, מוזגים.',
+page('index.html','חשק | חברה של קפה','דריפ באגז, קפה טרי, כוסות של Fressko',
      '\n\n'.join([hero,home_shop,home_cups,home_how,where,home_biz,home_story,insta]),ld=ORG)
 
 # ---------- shop ----------
