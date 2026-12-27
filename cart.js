@@ -17,8 +17,9 @@
     '<p class="dr-note">משלוח לנקודת איסוף ₪25 · חינם מעל ₪200 · איסוף חינם מברד אנד ברקפסט, רעננה</p>'+
     '<button type="button" class="btn dr-go" id="drGo">לקופה</button><p class="dr-msg" id="drMsg" aria-live="polite"></p></div></aside>';
   document.body.appendChild(d);
-  function open(){render();d.hidden=false;document.documentElement.classList.add('noscroll');var x=d.querySelector('.dr-x');x&&x.focus()}
-  function close(){d.hidden=true;document.documentElement.classList.remove('noscroll')}
+  var last=null;function open(){last=document.activeElement;render();d.hidden=false;document.documentElement.classList.add('noscroll');var x=d.querySelector('.dr-x');x&&x.focus()}
+  function close(){d.hidden=true;document.documentElement.classList.remove('noscroll');if(last&&last.focus)last.focus()}
+  d.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].filter.call(d.querySelectorAll('button,a[href],input'),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
   d.addEventListener('click',function(e){if(e.target.hasAttribute('data-close'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden)close()});
   var cb=$('cart');if(cb)cb.addEventListener('click',open);

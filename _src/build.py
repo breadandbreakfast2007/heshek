@@ -31,6 +31,7 @@ LAYOUT='''<!doctype html>
 <div class="wrap">
 
 
+<a class="skip" href="#top">דילוג לתוכן הראשי</a>
 <header>
   <div class="in">
     <div class="hdr-start">
@@ -46,7 +47,7 @@ LAYOUT='''<!doctype html>
   <nav class="chips" aria-label="קיצורי דרך"><div class="track">{chips}</div></nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 {body}
 </main>
 
