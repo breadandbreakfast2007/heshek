@@ -224,7 +224,7 @@ cupfaq_html='<section id="faq" class="cupfaq"><div class="in"><h2>שאלות ע�
 cupfaq_ld='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in CUPFAQ]},ensure_ascii=False)+'</script>'
 page('cups.html','כוס תרמית Fressko עם ציפוי קרמי | חשק','כוסות Fressko עם ציפוי קרמי, Bino ‏230 מ״ל ו־Camino ‏340 מ״ל. שומרות על הקפה חם עד 3 שעות, בלי טעם של מתכת. משלוח לנקודת איסוף או איסוף מרעננה.','''<div class="pagehead sky"><div class="in">
   <h1>כוסות Fressko</h1>
-  <p>כוס תרמית עם ציפוי קרמי בפנים, בשני גדלים.</p>
+  <p>כוס תרמית עם ציפוי קרמי בפנים, של המותג האוסטרלי Made by Fressko.</p>
 </div></div>
 '''+cups+cupfaq_html,'cups.html',ld=CUPS+cupfaq_ld)
 
