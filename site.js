@@ -1,3 +1,6 @@
+/* home: always open at the top (no restored scroll jump on mobile) */
+(function(){if(!document.querySelector('.hero.onyx')||location.hash)return;try{history.scrollRestoration='manual'}catch(e){}
+  window.scrollTo(0,0);window.addEventListener('load',function(){if(window.scrollY<window.innerHeight*1.5)window.scrollTo(0,0)});})();
 (function(){
   var btn=document.getElementById('menuBtn'),nav=document.getElementById('mnav');
   if(btn&&nav){
