@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /subscription.html
+
+Sitemap: https://heshek.coffee/sitemap.xml
