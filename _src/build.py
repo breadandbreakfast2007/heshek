@@ -84,10 +84,9 @@ def L(s):  # in-page anchors -> pages
 
 hero=L(part('hero'))
 shop=part('shop')
-cards=re.findall(r'<article class="card.*?</article>',shop,re.S)
+cards=re.findall(r'<article data-cat.*?</article>',shop,re.S)
 # product links
-cats=['drip']*7+['ground','soon']
-cards_c=[c.replace('<article class="card','<article data-cat="%s" class="card'%k,1) for c,k in zip(cards,cats)]
+cards_c=cards
 cups=part('cups'); how=part('how'); where=part('where'); biz=part('biz'); story=part('story'); insta=part('insta')
 
 # ---------- home ----------
@@ -149,16 +148,18 @@ page('index.html','חשק | חברה של קפה','דריפ באגז, קפה ט�
      '\n\n'.join([hero,home_shop,home_cups,home_how,where,home_biz,home_story,insta]),ld=ORG)
 
 # ---------- shop ----------
-page('shop.html','חנות | חשק','דריפ באגז, קפה ומארזים של חשק.','''<div class="pagehead sun"><div class="in">
+page('shop.html','דריפ באגז, פולי קפה ומאצ׳ה | חשק','דריפ באגז, פולי קפה 250 גרם מבתי קלייה בישראל, קפה טורקי ומאצ׳ה.','''<div class="pagehead sun"><div class="in">
   <div class="label">חנות</div>
   <h1>קפה</h1>
-  <p>דריפ באגז וקפה טורקי.</p>
+  <p>דריפ באגז, פולי קפה, קפה טורקי ומאצ׳ה.</p>
 </div></div>
 <section><div class="in">
   <div class="chips" role="group" aria-label="סינון">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">הכול</button>
     <button class="chip" type="button" data-filter="drip" aria-pressed="false">דריפ באגז</button>
+    <button class="chip" type="button" data-filter="beans" aria-pressed="false">פולי קפה</button>
     <button class="chip" type="button" data-filter="ground" aria-pressed="false">קפה טורקי</button>
+    <button class="chip" type="button" data-filter="matcha" aria-pressed="false">מאצ׳ה</button>
     <button class="chip" type="button" data-filter="soon" aria-pressed="false">בקרוב</button>
   </div>
   <div class="grid">
@@ -171,7 +172,7 @@ page('product.html','אינדונזיה | חשק','דריפ באגז אינדו�
   <p class="crumbs"><a href="shop.html">חנות</a> / דריפ באגז / אינדונזיה</p>
   <div class="product" style="margin-top:16px">
     <div class="gallery">
-      <div class="main"><img src="img/products/indonesia.jpg" alt="דריפ באגז אינדונזיה"></div>
+      <div class="main"><img src="img/p/drip-indonesia.webp" alt="דריפ באגז אינדונזיה"></div>
       <img class="thumb" src="img/hang.jpg" alt="השקית תלויה על כוס">
       <img class="thumb" src="img/pour.jpg" alt="מוזגים מים">
       <img class="thumb" src="img/hand-bag.jpg" alt="השקית ביד">
