@@ -19,7 +19,7 @@ LAYOUT='''<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://heshek.coffee/{fn}">
-<meta property="og:image" content="https://heshek.coffee/img/og.jpg">
+<meta property="og:image" content="https://heshek.coffee/img/og-logo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
 <link rel="preconnect" href="https://fonts.googleapis.com">
