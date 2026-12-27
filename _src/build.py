@@ -2,7 +2,7 @@
 import os,re
 R=os.path.dirname(os.path.abspath(__file__))
 def part(n): return open(os.path.join(R,'parts_%s.html'%n),encoding='utf-8').read()
-NAV=[('shop.html','חנות'),('cups.html','כוסות'),('how.html','איך מכינים'),('business.html','לעסקים ואירועים'),('story.html','הסיפור'),('contact.html','צרו קשר')]
+NAV=[('shop.html','קפה'),('cups.html','כוסות'),('how.html','איך מכינים'),('business.html','לעסקים ואירועים'),('story.html','הסיפור'),('contact.html','צרו קשר')]
 def nav(active):
     return ''.join('<a href="%s"%s>%s</a>'%(h,' aria-current="page"' if h==active else '',t) for h,t in NAV)
 LAYOUT='''<!doctype html>

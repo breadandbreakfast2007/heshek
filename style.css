@@ -466,3 +466,4 @@ html.noscroll{overflow:hidden}
 main:focus{outline:none}
 .dr-pay{margin-top:-4px}
 .cupfaq{padding:64px 0}.cupfaq h2{margin-bottom:6px}.cupfaq .faqsrc{color:var(--ink-soft);font-size:.92rem;margin-bottom:20px}
+[hidden]{display:none!important}
