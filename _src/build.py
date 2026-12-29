@@ -222,7 +222,7 @@ CUPFAQ=[
 import json as _json
 cupfaq_html='<section id="faq" class="cupfaq"><div class="in"><h2>שאלות על הכוסות</h2><p class="faqsrc">המידע לפי היצרנית, Made By Fressko האוסטרלית.</p><div class="faq">'+''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in CUPFAQ)+'</div></div></section>'
 cupfaq_ld='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in CUPFAQ]},ensure_ascii=False)+'</script>'
-page('cups.html','כוס תרמית Fressko עם ציפוי קרמי | חשק','כוסות Fressko עם ציפוי קרמי, Bino ‏230 מ״ל ו־Camino ‏340 מ״ל. שומרות על הקפה חם עד 3 שעות, בלי טעם של מתכת. משלוח לנקודת איסוף או איסוף מרעננה.','''<div class="pagehead sky"><div class="in">
+page('cups.html','כוס תרמית Fressko עם ציפוי קרמי | חשק','כוסות של Made By Fressko האוסטרלית, עם ציפוי קרמי: Bino ‏230 מ״ל ו־Camino ‏340 מ״ל. שומרות על הקפה חם עד 3 שעות, בלי טעם של מתכת. משלוח לנקודת איסוף או איסוף מרעננה.','''<div class="pagehead sky"><div class="in">
   <h1>כוסות Fressko</h1>
   <p>כוס תרמית עם ציפוי קרמי בפנים, של המותג האוסטרלי Made By Fressko.</p>
 </div></div>
