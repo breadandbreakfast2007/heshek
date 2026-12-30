@@ -114,3 +114,17 @@
       .catch(function(){m.textContent='משהו לא עבד. אפשר לכתוב לנו ישירות ל־'+TO;}).then(function(){b.disabled=false});
   })});
 })();
+
+/* end-of-year promo popup: until Sat 2.1.2027 23:59 Israel time */
+(function(){
+  var END=Date.parse('2027-01-03T00:00:00+02:00');if(Date.now()>=END)return;
+  var bar=document.getElementById('promoLine');if(bar)bar.hidden=false;
+  if(/cups\.html/.test(location.pathname))return;
+  try{if(localStorage.getItem('hk-promo-2026'))return}catch(e){}
+  var d=document.createElement('div');d.className='promo-pop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','promoT');
+  d.innerHTML='<div class="pp-card"><button type="button" class="pp-x" aria-label="סגירה">×</button><p class="pp-kick">🎆 מתנה לכבוד 2027 🎆</p><h2 id="promoT">קונים כוס של <bdi class="nb">Made By Fressko</bdi><br>ומקבלים שלישיית דריפ באגז מתנה</h2><p class="pp-sub">עד שבת 2.1 בחצות</p><a class="btn" href="cups.html">לכוסות</a></div>';
+  function close(){d.remove();try{localStorage.setItem('hk-promo-2026','1')}catch(e){}}
+  d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('pp-x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.contains(d))close()});
+  setTimeout(function(){document.body.appendChild(d);d.querySelector('.pp-x').focus()},1200);
+})();

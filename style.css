@@ -467,3 +467,10 @@ main:focus{outline:none}
 .dr-pay{margin-top:-4px}
 .cupfaq{padding:64px 0}.cupfaq h2{margin-bottom:6px}.cupfaq .faqsrc{color:var(--ink-soft);font-size:.92rem;margin-bottom:20px}
 [hidden]{display:none!important}
+.promo-pop{position:fixed;inset:0;z-index:300;background:rgba(43,24,16,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.pp-card{position:relative;background:radial-gradient(ellipse at 50% 20%,#4a2a1c,#1c0e08 75%);color:#FBF6EC;border:2px solid #C9932E;border-radius:22px;max-width:420px;width:100%;padding:34px 28px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pp-card h2{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.2;margin:6px 0 10px}
+.pp-kick{font-weight:800;margin:0;color:#F2D671;letter-spacing:1px}.pp-card .btn{background:#F2D671;color:#2a160d}.pp-sub{font-weight:700;margin:0 0 18px}
+.pp-x{position:absolute;top:10px;left:12px;background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:#F2D671;padding:4px 10px}
+.promo-line{background:#C8442C;color:#FBF6EC;text-align:center;font-weight:700;padding:10px 16px;border-radius:12px;margin:0 0 18px}
+.nb{white-space:nowrap;unicode-bidi:isolate}
