@@ -72,7 +72,12 @@
     var qi=b.dataset.qty&&$(b.dataset.qty),q=Math.max(1,parseInt(qi&&qi.value,10)||1);
     if(b.dataset.radio){var r=document.querySelector('input[name='+b.dataset.radio+']:checked');if(r){var pp=r.dataset.opt.split('=');o={};o[pp[0]]=pp[1];b.dataset.price=r.dataset.price;b.dataset.sub=r.dataset.sub}}
     add({h:b.dataset.handle,o:o,q:q,t:b.dataset.title,s:b.dataset.sub||'',p:+b.dataset.price});
-    var t=b.textContent;b.textContent='נוסף ✓';setTimeout(function(){b.textContent=t},1200);
+    var t=b.textContent;b.textContent='נוסף ✓';setTimeout(function(){b.textContent=t},1500);toast(b.dataset.title+(b.dataset.sub?' · '+b.dataset.sub:''));
   })});
+  function toast(name){var el=document.getElementById('hkToast');if(!el){el=document.createElement('div');el.id='hkToast';el.className='hk-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+    el.innerHTML='<span>✓ נוסף לסל: <b></b></span><button type="button">לסל ולתשלום</button>';el.querySelector('b').textContent=name;
+    el.querySelector('button').onclick=function(){el.classList.remove('on');open();};
+    el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},4000);
+    var bd=$('count');if(bd){bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump');}}
   badge();
 })();

@@ -475,3 +475,10 @@ main:focus{outline:none}
 .promo-line{background:#C8442C;color:#FBF6EC;text-align:center;font-weight:700;padding:10px 16px;border-radius:12px;margin:0 0 18px}
 .nb{white-space:nowrap;unicode-bidi:isolate}
 .backin{margin-top:14px;padding:18px;border:1.5px solid var(--line,#e5d9c6);border-radius:16px;background:#fff}.backin .bi-t{font-weight:700;margin:0 0 10px}.bi-opt{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.backin .bi-opt label{display:flex!important;flex-direction:row;align-items:center;gap:8px;font-weight:600;white-space:nowrap;margin:0}.backin .bi-opt input{width:auto;margin:0}.backin .btn{margin-top:6px}
+.hk-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:250;background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 14px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);width:min(440px,calc(100vw - 24px));box-sizing:border-box;justify-content:space-between;transition:transform .3s ease;font-weight:600;font-size:.95rem;line-height:1.35}.hk-toast span{flex:1;min-width:0}
+.hk-toast.on{transform:translate(-50%,0)}
+.hk-toast b{font-weight:800}
+.hk-toast button{font:inherit;font-weight:800;background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+@keyframes hkbump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+#count.bump{animation:hkbump .45s ease}
+@media (prefers-reduced-motion:reduce){.hk-toast{transition:none}#count.bump{animation:none}}
