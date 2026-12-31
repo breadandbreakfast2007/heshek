@@ -474,3 +474,4 @@ main:focus{outline:none}
 .pp-x{position:absolute;top:10px;left:12px;background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:#F2D671;padding:4px 10px}
 .promo-line{background:#C8442C;color:#FBF6EC;text-align:center;font-weight:700;padding:10px 16px;border-radius:12px;margin:0 0 18px}
 .nb{white-space:nowrap;unicode-bidi:isolate}
+.backin{margin-top:14px;padding:18px;border:1.5px solid var(--line,#e5d9c6);border-radius:16px;background:#fff}.backin .bi-t{font-weight:700;margin:0 0 10px}.bi-opt{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.backin .bi-opt label{display:flex!important;flex-direction:row;align-items:center;gap:8px;font-weight:600;white-space:nowrap;margin:0}.backin .bi-opt input{width:auto;margin:0}.backin .btn{margin-top:6px}

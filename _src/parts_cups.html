@@ -51,6 +51,20 @@
       </div>
       <p class="promo-line" id="promoLine" hidden>🎆 מתנה לכבוד 2027: בכל הזמנה של כוס, שלישיית דריפ באגז מתנה. עד שבת 2.1 בחצות.</p>
       <p class="stock" id="stock" aria-live="polite"></p>
+      <form id="backin" class="leadform backin" data-subject="כוס שאזלה: בקשה מהאתר של חשק" novalidate hidden>
+        <p class="bi-t">הצבע הזה אזל כרגע. רוצים שנשמור לכם מהמשלוח הבא?</p>
+        <input type="hidden" name="כוס" id="bi-cup">
+        <div class="bi-opt">
+          <label><input type="radio" name="בקשה" value="עדכון כשחוזר למלאי" checked> עדכנו אותי כשחוזר</label>
+          <label><input type="radio" name="בקשה" value="הזמנה מראש"> אני רוצה להזמין מראש</label>
+        </div>
+        <div class="f2">
+          <label for="bi-name">שם<input id="bi-name" name="name" autocomplete="name"></label>
+          <label for="bi-contact">טלפון או מייל<input id="bi-contact" name="contact" autocomplete="tel" dir="ltr"></label>
+        </div>
+        <button class="btn" type="submit">שלחו</button>
+        <p aria-live="polite"></p>
+      </form>
       <dl class="facts">
         <dt>נפח</dt><dd id="factVol">230 מ״ל</dd>
         <dt>בפנים</dt><dd>ציפוי קרמי</dd>

@@ -75,7 +75,7 @@
       if(!v){stockEl.textContent='';return}
       var q=v.quantityAvailable;addB.disabled=!v.availableForSale;
       stockEl.textContent=!v.availableForSale?'אזל במלאי':(q!=null&&q<=3?(q===1?'נשארה אחרונה':'נשארו '+q+' אחרונות'):'');
-      addB.textContent=v.availableForSale?'הוספה לסל':'אזל';});}
+      addB.textContent=v.availableForSale?'הוספה לסל':'אזל';var bi=$('backin');if(bi){bi.hidden=v.availableForSale;$('bi-cup').value='Fressko '+P[size].name+' · '+c;}});}
   var _r=render;render=function(){_r();stock();};
   if(addB)addB.addEventListener('click',function(){if(!window.HK)return;var p=P[size],q=Math.max(1,parseInt($('qty').value,10)||1),c=$('colorName').textContent;
     HK.add({h:'fressko-'+size,o:{'צבע':c},q:q,t:'כוס Fressko '+p.name,s:p.vol+' · '+c,p:p.cup});
